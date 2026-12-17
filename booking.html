@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CinePass — Sci-Fi Premiere Registration</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="card" id="tiltCard">
+    <div class="header">
+        <span class="badge">NOW SHOWING // SCI-FI EDITION</span>
+        <h1>CinePass Registration</h1>
+        <p class="subtitle">Reserve your seat for exclusive sci-fi premieres &amp; IMAX fan screenings.</p>
+    </div>
+
+    <form action="confirm_ticket.php" method="POST">
+        <div class="row">
+            <div class="group">
+                <label for="fullname">Full Name *</label>
+                <input type="text" id="fullname" name="fullname" required placeholder="e.g. Pranav">
+            </div>
+            <div class="group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" required placeholder="you@example.com">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="group">
+                <label for="phone">Phone Number *</label>
+                <input type="tel" id="phone" name="phone" required placeholder="10-digit mobile">
+            </div>
+            <div class="group">
+                <label for="date">Show Date *</label>
+                <input type="date" id="date" name="date" required>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="group">
+                <label for="movie">Select Movie *</label>
+                <select id="movie" name="movie" required>
+                    <option value="Inception (Director's Cut)">Inception (Director's Cut)</option>
+                    <option value="Interstellar (IMAX 70mm)">Interstellar (IMAX 70mm)</option>
+                    <option value="Dune: Part Two (Dolby Atmos)">Dune: Part Two (Dolby Atmos)</option>
+                    <option value="Blade Runner 2049">Blade Runner 2049</option>
+                    <option value="The Matrix (4K Remaster)">The Matrix (4K Remaster)</option>
+                    <option value="Avatar: The Way of Water (3D)">Avatar: The Way of Water (3D)</option>
+                    <option value="Tenet (Inverse Screening)">Tenet (Inverse Screening)</option>
+                    <option value="Arrival">Arrival</option>
+                    <option value="Guardians of the Galaxy Vol. 3">Guardians of the Galaxy Vol. 3</option>
+                </select>
+            </div>
+            <div class="group">
+                <label for="showtime">Showtime *</label>
+                <select id="showtime" name="showtime" required>
+                    <option value="10:30 AM">10:30 AM (Morning Sci-Fi)</option>
+                    <option value="02:15 PM">02:15 PM (Matinee IMAX)</option>
+                    <option value="06:45 PM">06:45 PM (Prime Time)</option>
+                    <option value="10:15 PM">10:15 PM (Late Night 3D)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="group">
+                <label for="category">Seat Category *</label>
+                <select id="category" name="category" required>
+                    <option value="Standard" data-price="250">Standard — ₹250</option>
+                    <option value="Premium" data-price="400">Premium — ₹400</option>
+                    <option value="IMAX Lounge" data-price="650" selected>IMAX Lounge — ₹650</option>
+                    <option value="VIP Recliner" data-price="850">VIP Recliner — ₹850</option>
+                    <option value="4DX Motion Pod" data-price="950">4DX Motion Pod — ₹950</option>
+                </select>
+            </div>
+            <div class="group">
+                <label for="tickets">Number of Tickets *</label>
+                <input type="number" id="tickets" name="tickets" min="1" max="10" value="1" required>
+            </div>
+        </div>
+
+        <div class="group">
+            <label for="requests">Special Requests / Snack Combo</label>
+            <textarea id="requests" name="requests" rows="2" placeholder="e.g. Zero-G Caramel Popcorn Combo, 3D Glasses, Aisle seat..."></textarea>
+        </div>
+
+        <div class="price-bar">
+            <span>ESTIMATED TOTAL</span>
+            <span id="liveTotal">₹650</span>
+        </div>
+
+        <button type="submit">Confirm &amp; Launch Ticket</button>
+    </form>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
